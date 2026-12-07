@@ -3,6 +3,8 @@ export type ProductCategory =
   | "pastries"
   | "signature"
   | "cupcakes"
+  | "breads"
+  | "cookies"
   | "seasonal";
 
 export type Product = {
@@ -10,7 +12,7 @@ export type Product = {
   name: string;
   category: ProductCategory[];
   price: number;
-  image: string;
+  image?: string;
   description?: string;
   badge?: "new" | "bestseller" | "limited";
 };
@@ -64,6 +66,8 @@ export const navLinks: NavLink[] = [
 // ── Category Metadata ─────────────────────────────────────
 
 export const categoryMeta: CategoryMeta[] = [
+  { id: "breads", label: "Breads", description: "Freshly baked breads.", image: "/images/croissant.jpg" },
+  { id: "cookies", label: "Cookies & Brownies", description: "Cookies and brownies.", image: "/images/seven-layer-cookies.png" },
   { id: "cakes", label: "Cakes", description: "Delicious handcrafted cakes for every occasion.", image: "/images/cannoli-cake.jpg" },
   { id: "pastries", label: "Pastries", description: "Freshly baked morning delights.", image: "/images/croissant.jpg" },
   { id: "signature", label: "Signature", description: "Our most popular house specialties.", image: "/images/pistachio-dream-cake.png" },
@@ -74,51 +78,63 @@ export const categoryMeta: CategoryMeta[] = [
 // ── Products ─────────────────────────────────────────────
 
 export const products: Product[] = [
-  // Pastries
-  { id: "assorted-muffin", name: "Assorted Muffin", category: ["pastries"], price: 3.50, image: "/images/assorted-muffin.jpg" },
-  { id: "cinnamon-roll", name: "Cinnamon Roll", category: ["pastries"], price: 4.25, image: "/images/cinnamon-roll.jpg" },
-  { id: "croissant", name: "Croissant", category: ["pastries"], price: 3.50, image: "/images/croissant.jpg" },
-  { id: "danish-pastry", name: "Danish Pastry", category: ["pastries"], price: 3.75, image: "/images/danish-pastry.jpg" },
-  { id: "gluten-free-muffin", name: "Gluten Free Muffin", category: ["pastries"], price: 19.99, image: "/images/gluten-free-muffin.jpg" },
-  
-  // Cakes & Signatures
-  { id: "apple-cinnamon-crumb-dream-cake", name: "Apple Cinnamon Crumb Dream Cake", category: ["cakes", "signature"], price: 19.95, image: "/images/apple-cinnamon-crumb-dream-cake.png" },
-  { id: "black-white-dream-cake", name: "Black & White Dream Cake", category: ["cakes", "signature"], price: 18.95, image: "/images/black-white-dream-cake.png" },
-  { id: "blueberry-dream-cake", name: "Blueberry Dream Cake", category: ["cakes", "signature"], price: 19.95, image: "/images/blueberry-dream-cake.png" },
-  { id: "brownie-caramel-dream-cake", name: "Brownie Caramel Dream Cake", category: ["cakes", "signature"], price: 19.95, image: "/images/brownie-caramel-dream-cake.png" },
-  { id: "cannoli-cake", name: "Cannoli Cake", category: ["cakes", "signature"], price: 45.00, image: "/images/cannoli-cake.jpg" },
-  { id: "cannoli-frankie-dream-cake", name: "Cannoli Frankie Dream Cake", category: ["cakes", "signature"], price: 25.95, image: "/images/cannoli-frankie-dream-cake.png" },
-  { id: "caramelicious-dream-cake", name: "Caramelicious Dream Cake", category: ["cakes", "seasonal"], price: 19.95, image: "/images/caramelicious-dream-cake.png" },
-  { id: "chocolate-chip-dream-cake", name: "Chocolate Chip Dream Cake", category: ["cakes"], price: 19.95, image: "/images/chocolate-chip-dream-cake.png" },
-  { id: "chocolate-seven-layer-cake", name: "Chocolate Seven Layer Cake", category: ["cakes", "signature"], price: 45.00, image: "/images/chocolate-seven-layer-cake.png" },
-  { id: "chocolatey-chocolate-chip-dream-cake", name: "Chocolatey Chocolate Chip Dream Cake", category: ["cakes", "signature"], price: 19.95, image: "/images/chocolatey-chocolate-chip-dream-cake.png" },
-  { id: "cookie-monster-dream-cake", name: "Cookie Monster Dream Cake", category: ["cakes", "signature"], price: 19.95, image: "/images/cookie-monster-dream-cake.png" },
-  { id: "lemon-coconut-dream-cake", name: "Lemon Coconut Dream Cake", category: ["cakes", "signature"], price: 19.95, image: "/images/lemon-coconut-dream-cake.png" },
-  { id: "lemon-poppy-dream-cake", name: "Lemon Poppy Dream Cake", category: ["cakes", "signature"], price: 19.95, image: "/images/lemon-poppy-dream-cake.jpeg" },
-  { id: "marble-dream-cake", name: "Marble Dream Cake", category: ["cakes", "seasonal"], price: 19.95, image: "/images/marble-dream-cake.png" },
-  { id: "mini-dream-cake-platter", name: "Mini Dream Cake Platter", category: ["cakes", "seasonal"], price: 30.00, image: "/images/mini-dream-cake-platter.jpg" },
-  { id: "oreo-cake", name: "Oreo Cake", category: ["cakes", "signature"], price: 45.00, image: "/images/oreo-cake.jpg" },
-  { id: "pistachio-dream-cake", name: "Pistachio Dream Cake", category: ["cakes", "signature"], price: 19.95, image: "/images/pistachio-dream-cake.png" },
-  { id: "reeses-dream-cake", name: "Reese's Dream Cake", category: ["cakes", "signature"], price: 19.95, image: "/images/reeses-dream-cake.png" },
-  { id: "vanilla-cinnamon-crumb-dream-cake", name: "Vanilla Cinnamon Crumb Dream Cake", category: ["cakes", "signature"], price: 19.95, image: "/images/vanilla-cinnamon-crumb-dream-cake.png" },
-  { id: "vanilla-raspberry-crumb-dream-cake", name: "Vanilla Raspberry Crumb Dream Cake", category: ["cakes", "signature"], price: 19.95, image: "/images/vanilla-raspberry-crumb-dream-cake.png" },
-  
-  // Cupcakes
-  { id: "6-pack-cupcakes", name: "6-Pack Cupcakes", category: ["cupcakes"], price: 18.00, image: "/images/6-pack-cupcakes.jpg" },
-  { id: "assorted-jumbo-cupcakes", name: "Assorted Jumbo Cupcakes", category: ["cupcakes"], price: 18.00, image: "/images/assorted-jumbo-cupcakes.jpg" },
-  { id: "assorted-sesame-street-cupcakes", name: "Assorted Sesame Street Cupcakes", category: ["cupcakes"], price: 8.00, image: "/images/assorted-sesame-street-cupcakes.jpg" },
-  { id: "cupcakes", name: "Cupcakes", category: ["cupcakes"], price: 3.75, image: "/images/cupcakes.jpg" },
-  { id: "seven-layer-cupcakes", name: "Seven Layer Cupcakes", category: ["cupcakes"], price: 5.00, image: "/images/seven-layer-cupcakes.jpg" },
-  
-  // Seasonal
-  { id: "butter-cookies", name: "Butter Cookies", category: ["seasonal"], price: 25.00, image: "/images/butter-cookies.jpg" },
-  { id: "doggy-treats", name: "Doggy Treats", category: ["seasonal"], price: 7.99, image: "/images/doggy-treats.jpg" },
-  { id: "jumbo-sugar-cookies", name: "Jumbo Sugar Cookies", category: ["seasonal"], price: 3.75, image: "/images/jumbo-sugar-cookies.jpg" },
-  { id: "my-dads-cookies-chocolatta", name: "My Dad's Cookies Chocolatta", category: ["seasonal"], price: 8.99, image: "/images/my-dads-cookies-chocolatta-6-oz-170g.png" },
-  { id: "smores-cookies", name: "S'mores Cookies", category: ["seasonal"], price: 3.50, image: "/images/smores-cookies.jpg" },
-  { id: "seven-layer-chocolate-chip-cookies", name: "Seven Layer Chocolate Chip Cookies", category: ["seasonal"], price: 3.50, image: "/images/seven-layer-chocolate-chip-cookies.png" },
-  { id: "seven-layer-cookies", name: "Seven Layer Cookies", category: ["seasonal"], price: 27.99, image: "/images/seven-layer-cookies.png" },
-  { id: "sugar-free-cookies", name: "Sugar-Free Cookies", category: ["seasonal"], price: 24.99, image: "/images/sugar-free-cookies.jpg" }
+  { id: "irish-soda-bread", name: "Irish Soda Bread", category: ["breads"], price: 8.99 },
+  { id: "prosciutto-bread", name: "Prosciutto Bread", category: ["breads"], price: 12 },
+  { id: "semolina-bread", name: "Semolina Bread", category: ["breads"], price: 3.99 },
+  { id: "artichoke-bread", name: "Artichoke Bread", category: ["breads"], price: 12 },
+  { id: "round-semolina-bread", name: "Round Semolina Bread", category: ["breads"], price: 6.99 },
+  { id: "long-old-fashioned-bread", name: "Long Old-Fashioned Bread", category: ["breads"], price: 5.99 },
+  { id: "french-semolina-bread", name: "French Semolina Bread", category: ["breads"], price: 4.5 },
+  { id: "french-semolina-bread-seeded", name: "French Semolina Bread (Seeded)", category: ["breads"], price: 4.5 },
+  { id: "cheese-danish", name: "Cheese Danish", category: ["pastries"], price: 4.75 },
+  { id: "7-layer-chocolate-chip-cannoli-sandwich", name: "7 Layer Chocolate Chip Cannoli Sandwich", category: ["pastries"], price: 7 },
+  { id: "cheese-pocket", name: "Cheese Pocket", category: ["pastries"], price: 4.75 },
+  { id: "croissant", name: "Croissant", category: ["pastries"], price: 4.75, image: "/images/croissant.jpg" },
+  { id: "assorted-muffins", name: "Assorted Muffins", category: ["pastries"], price: 4.75, image: "/images/assorted-muffin.jpg" },
+  { id: "mini-pies", name: "Mini Pies", category: ["pastries"], price: 6.5 },
+  { id: "linzer-tart", name: "Linzer Tart", category: ["pastries"], price: 4.75 },
+  { id: "crumb-bun", name: "Crumb Bun", category: ["pastries"], price: 5.5 },
+  { id: "sugar-free-turnovers", name: "Sugar-Free Turnovers", category: ["pastries"], price: 5.5 },
+  { id: "mini-apple-turnover", name: "Mini Apple Turnover", category: ["pastries"], price: 3.99 },
+  { id: "pasta-croce", name: "Pasta Croce", category: ["pastries"], price: 5.5 },
+  { id: "apple-crumb-strip", name: "Apple Crumb Strip", category: ["pastries"], price: 10.99 },
+  { id: "lobster-tail", name: "Lobster Tail", category: ["pastries"], price: 4.5 },
+  { id: "cannoli", name: "Cannoli", category: ["pastries"], price: 5.5 },
+  { id: "t-biscuit", name: "T-Biscuit", category: ["cookies"], price: 4.75 },
+  { id: "black-white-cookies", name: "Black & White Cookies", category: ["cookies"], price: 4.75 },
+  { id: "jumbo-sugar-cookies", name: "Jumbo Sugar Cookies", category: ["cookies"], price: 4.75, image: "/images/jumbo-sugar-cookies.jpg" },
+  { id: "brownie-variety-pack", name: "Brownie Variety Pack", category: ["cookies"], price: 16.99 },
+  { id: "seven-layer-chocolate-chip-cookies", name: "Seven Layer Chocolate Chip Cookies", category: ["cookies"], price: 4.5, image: "/images/seven-layer-chocolate-chip-cookies.png" },
+  { id: "fudge-drops", name: "Fudge Drops", category: ["cookies"], price: 18.99 },
+  { id: "seven-layer-cookies", name: "Seven Layer Cookies", category: ["cookies"], price: 34.99, image: "/images/seven-layer-cookies.png" },
+  { id: "sugar-free-cookies", name: "Sugar-Free Cookies", category: ["cookies"], price: 26.99, image: "/images/sugar-free-cookies.jpg" },
+  { id: "italian-biscuits", name: "Italian Biscuits", category: ["cookies"], price: 18.99 },
+  { id: "6-pack-cupcakes", name: "6-Pack Cupcakes", category: ["cupcakes"], price: 20, image: "/images/6-pack-cupcakes.jpg" },
+  { id: "seven-layer-crumb-cake", name: "Seven Layer Crumb Cake", category: ["cakes"], price: 10.99 },
+  { id: "oreo-cheesecake", name: "Oreo Cheesecake", category: ["cakes"], price: 26.95 },
+  { id: "cheesecake", name: "Cheesecake", category: ["cakes"], price: 24.95 },
+  { id: "oreo-cake", name: "Oreo Cake", category: ["cakes"], price: 50, image: "/images/oreo-cake.jpg" },
+  { id: "marble-cheesecake", name: "Marble Cheesecake", category: ["cakes"], price: 26.99 },
+  { id: "cannoli-cake", name: "Cannoli Cake", category: ["cakes"], price: 50, image: "/images/cannoli-cake.jpg" },
+  { id: "chocolate-seven-layer-cake", name: "Chocolate Seven Layer Cake", category: ["cakes"], price: 50, image: "/images/chocolate-seven-layer-cake.png" },
+  { id: "mini-cheesecakes", name: "Mini Cheesecakes", category: ["cakes"], price: 4.99 },
+  { id: "black-white-dream-cake", name: "Black & White Dream Cake", category: ["cakes", "signature"], price: 22.95, image: "/images/black-white-dream-cake.png" },
+  { id: "mini-dream-cakes", name: "Mini Dream Cakes", category: ["cakes", "signature"], price: 39.99, image: "/images/mini-dream-cake-platter.jpg", description: "Pack of 6" },
+  { id: "vanilla-cinnamon-crumb-dream-cake", name: "Vanilla Cinnamon Crumb Dream Cake", category: ["cakes", "signature"], price: 22.95, image: "/images/vanilla-cinnamon-crumb-dream-cake.png" },
+  { id: "chocolate-chip-dream-cake", name: "Chocolate Chip Dream Cake", category: ["cakes", "signature"], price: 22.95, image: "/images/chocolate-chip-dream-cake.png" },
+  { id: "marble-dream-cake", name: "Marble Dream Cake", category: ["cakes", "signature"], price: 22.95, image: "/images/marble-dream-cake.png" },
+  { id: "lemon-coconut-dream-cake", name: "Lemon Coconut Dream Cake", category: ["cakes", "signature"], price: 22.95, image: "/images/lemon-coconut-dream-cake.png" },
+  { id: "apple-cinnamon-crumb-dream-cake", name: "Apple Cinnamon Crumb Dream Cake", category: ["cakes", "signature"], price: 22.95, image: "/images/apple-cinnamon-crumb-dream-cake.png" },
+  { id: "blueberry-dream-cake", name: "Blueberry Dream Cake", category: ["cakes", "signature"], price: 22.95, image: "/images/blueberry-dream-cake.png" },
+  { id: "pistachio-dream-cake", name: "Pistachio Dream Cake", category: ["cakes", "signature"], price: 22.95, image: "/images/pistachio-dream-cake.png" },
+  { id: "caramelicious-dream-cake", name: "Caramelicious Dream Cake", category: ["cakes", "signature"], price: 22.95, image: "/images/caramelicious-dream-cake.png" },
+  { id: "chocolatey-chocolate-chip-dream-cake", name: "Chocolatey Chocolate Chip Dream Cake", category: ["cakes", "signature"], price: 22.95, image: "/images/chocolatey-chocolate-chip-dream-cake.png" },
+  { id: "reese-s-dream-cake", name: "Reese’s Dream Cake", category: ["cakes", "signature"], price: 22.95, image: "/images/reeses-dream-cake.png" },
+  { id: "vanilla-raspberry-crumb-dream-cake", name: "Vanilla Raspberry Crumb Dream Cake", category: ["cakes", "signature"], price: 22.95, image: "/images/vanilla-raspberry-crumb-dream-cake.png" },
+  { id: "cannoli-frankie-dream-cake", name: "Cannoli Frankie Dream Cake", category: ["cakes", "signature"], price: 29.95, image: "/images/cannoli-frankie-dream-cake.png" },
+  { id: "brownie-caramel-dream-cake", name: "Brownie Caramel Dream Cake", category: ["cakes", "signature"], price: 22.95, image: "/images/brownie-caramel-dream-cake.png" },
+  { id: "cookie-monster-dream-cake", name: "Cookie Monster Dream Cake", category: ["cakes", "signature"], price: 22.95, image: "/images/cookie-monster-dream-cake.png" },
+  { id: "lemon-poppy-dream-cake", name: "Lemon Poppy Dream Cake", category: ["cakes", "signature"], price: 22.95, image: "/images/lemon-poppy-dream-cake.jpeg" },
 ];
 
 // ── Helper utilities ──────────────────────────────────────

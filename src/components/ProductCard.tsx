@@ -26,7 +26,7 @@ export default function ProductCard({ product }: Props) {
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-bakery-line bg-bakery-surface shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-soft">
 
-      <div className="bakery-tile-frame relative aspect-[4/3] w-full overflow-hidden bg-bakery-cream">
+      {product.image && <div className="bakery-tile-frame relative aspect-[4/3] w-full overflow-hidden bg-bakery-cream">
         <Image
           src={product.image}
           alt={product.name}
@@ -42,7 +42,7 @@ export default function ProductCard({ product }: Props) {
             {badgeLabels[product.badge]}
           </span>
         )}
-      </div>
+      </div>}
 
       <div className="flex flex-1 flex-col p-4 pb-5">
         <p className="mb-1 font-sub text-[0.65rem] font-bold uppercase tracking-widest text-bakery-subtle">
