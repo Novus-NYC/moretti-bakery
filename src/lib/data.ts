@@ -48,7 +48,7 @@ export const siteInfo: SiteInfo = {
   hours: [
     { days: "Tuesday – Saturday", time: "7:00 AM – 4:00 PM" },
     { days: "Sunday",             time: "9:00 AM – 3:00 PM" },
-    { days: "Monday",             time: "Closed" },
+    { days: "Monday",             time: "Usually closed; may open before holidays. Call for hours." },
   ],
   social: [
     { platform: "Instagram", handle: "@moretticakes", url: "https://www.instagram.com/moretticakes" },
