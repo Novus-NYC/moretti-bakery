@@ -5,6 +5,22 @@ This repository is the base template that should be used for all future business
 
 Replace this README with business-specific details.
 
+## Before the Redesign
+
+Screenshots of the original [Moretti Bakery website](https://moretticakes.com/), captured December 8, 2026. These preserve the previous design for comparison with the [redesigned website](https://morettibakerynyc.com/).
+
+### Homepage
+
+![Original Moretti Bakery homepage](docs/screenshots/before-home.png)
+
+### About
+
+![Original Moretti Bakery About page](docs/screenshots/before-about.png)
+
+### Shop
+
+![Original Moretti Bakery shop](docs/screenshots/before-shop.png)
+
 ---
 
 ## 🚀 Overview
