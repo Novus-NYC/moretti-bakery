@@ -8,7 +8,7 @@ import { siteInfo } from "@/lib/data";
 
 export default function Hero() {
   return (
-    <section className="relative flex min-h-[88svh] items-center overflow-hidden bg-bakery-ink pt-[74px]">
+    <section className="relative flex min-h-[100svh] items-center overflow-hidden bg-bakery-ink pt-[74px]">
       <Image
         src="/images/moretti-storefront.jpg"
         alt="Moretti Bakery storefront on Forest Ave in Staten Island"
