@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
 
 const galleryItems = [
@@ -21,16 +21,45 @@ const galleryItems = [
 
 export default function FoodGallery() {
   const trackRef = useRef<HTMLDivElement>(null);
+  const pausedRef = useRef(false);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!track) return;
+
+    let frame = 0;
+    let previous = 0;
+    const tick = (time: number) => {
+      if (previous && !pausedRef.current && activeIndex === null && !motion.matches) {
+        track.scrollLeft += Math.min(time - previous, 50) * 0.035;
+      }
+      previous = time;
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [activeIndex]);
+
+  const wrap = () => {
+    const track = trackRef.current;
+    const secondSet = track?.children[galleryItems.length] as HTMLElement | undefined;
+    if (!track || !secondSet) return;
+    const width = secondSet.offsetLeft - (track.children[0] as HTMLElement).offsetLeft;
+    if (width && track.scrollLeft >= width) track.scrollLeft -= width;
+    else if (width && track.scrollLeft <= 0) track.scrollLeft += width;
+  };
 
   const move = (direction: "prev" | "next") => {
     const track = trackRef.current;
     if (!track) return;
     const amount = Math.min(track.clientWidth * 0.82, 480);
-    track.scrollBy({
-      left: direction === "next" ? amount : -amount,
-      behavior: "smooth",
-    });
+    if (direction === "prev" && track.scrollLeft < amount) {
+      const secondSet = track.children[galleryItems.length] as HTMLElement;
+      track.scrollLeft += secondSet.offsetLeft - (track.children[0] as HTMLElement).offsetLeft;
+    }
+    track.scrollLeft += direction === "next" ? amount : -amount;
   };
 
   const lightboxItem =
@@ -66,13 +95,20 @@ export default function FoodGallery() {
 
       <div
         ref={trackRef}
+        onScroll={wrap}
+        onMouseEnter={() => { pausedRef.current = true; }}
+        onMouseLeave={() => { pausedRef.current = false; }}
+        onFocus={() => { pausedRef.current = true; }}
+        onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) pausedRef.current = false; }}
+        onTouchStart={() => { pausedRef.current = true; }}
+        onTouchEnd={() => { pausedRef.current = false; }}
         className="mt-8 flex gap-5 overflow-x-auto px-5 pb-4 [scrollbar-width:none] md:px-8 [&::-webkit-scrollbar]:hidden"
       >
-        {galleryItems.map((item, index) => (
+        {[...galleryItems, ...galleryItems].map((item, index) => (
           <button
-            key={item.src}
+            key={`${item.src}-${index}`}
             type="button"
-            onClick={() => setActiveIndex(index)}
+            onClick={() => setActiveIndex(index % galleryItems.length)}
             className="group relative h-[280px] w-[280px] flex-shrink-0 overflow-visible rounded-lg border-2 border-bakery-gold bg-bakery-inkSoft p-2 shadow-soft transition hover:-translate-y-1 sm:h-[360px] sm:w-[360px] lg:h-[420px] lg:w-[420px]"
             aria-label={`Open ${item.alt} image`}
           >
@@ -87,24 +123,6 @@ export default function FoodGallery() {
               />
             </span>
           </button>
-        ))}
-        {galleryItems.map((item) => (
-          <div
-            key={`${item.src}-duplicate`}
-            className="group relative h-[280px] w-[280px] flex-shrink-0 overflow-visible rounded-lg border-2 border-bakery-gold bg-bakery-inkSoft p-2 shadow-soft sm:h-[360px] sm:w-[360px] lg:h-[420px] lg:w-[420px]"
-            aria-hidden="true"
-          >
-            <span className="pointer-events-none absolute inset-4 z-10 border border-bakery-goldLight/60" />
-            <span className="relative block h-full w-full overflow-hidden rounded-md border border-white/20">
-              <Image
-                src={item.src}
-                alt=""
-                fill
-                sizes="(min-width: 1024px) 420px, (min-width: 640px) 360px, 280px"
-                className="object-cover"
-              />
-            </span>
-          </div>
         ))}
       </div>
 
