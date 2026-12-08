@@ -47,7 +47,7 @@ export const siteInfo: SiteInfo = {
   phone: "718-815-0252",
   hours: [
     { days: "Tuesday – Saturday", time: "7:00 AM – 4:00 PM" },
-    { days: "Sunday",             time: "9:00 AM – 3:00 PM" },
+    { days: "Sunday",             time: "7:00 AM – 3:00 PM" },
     { days: "Monday",             time: "Usually closed; may open before holidays. Call for hours." },
   ],
   social: [
