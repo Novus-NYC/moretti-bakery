@@ -1,26 +1,21 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Heart, Sparkles, Users, Wheat } from "lucide-react";
 import ScrollReveal from "@/components/ScrollReveal";
 
 const pillars = [
   {
-    icon: Heart,
     title: "Tradition & Innovation",
     body: "While staying true to time-tested family recipes, we embrace modern flavors and techniques to meet the evolving tastes of our community.",
   },
   {
-    icon: Users,
     title: "Community Connection",
     body: "From birthdays to weddings, Moretti Bakery has been part of Staten Island's cherished moments for generations. We're more than a shop — we're a piece of the community's heart.",
   },
   {
-    icon: Sparkles,
     title: "Heart in Every Bite",
     body: "Each treat is crafted with love — a reflection of my mother's passion and the family's unwavering dedication to quality and care.",
   },
   {
-    icon: Wheat,
     title: "Premium Ingredients",
     body: "We bake with farm-fresh eggs, pure butter, and fine flour. Ingredients like yogurt, buttermilk, and syrups give that melt-in-your-mouth texture we're known for.",
   },
@@ -124,9 +119,6 @@ export default function AboutPage() {
             {pillars.map((p, i) => (
               <ScrollReveal key={p.title} delay={i * 0.08}>
                 <div className="h-full rounded-lg border border-bakery-line bg-bakery-surface p-6 shadow-card">
-                  <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-lg bg-bakery-berry text-white">
-                    <p.icon size={22} strokeWidth={2.2} aria-hidden="true" />
-                  </div>
                   <h3 className="mb-2 font-heading text-lg font-bold text-bakery-ink">
                     {p.title}
                   </h3>
