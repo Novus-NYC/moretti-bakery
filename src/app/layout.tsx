@@ -3,6 +3,7 @@ import "./globals.css";
 import Navbar from "@/lib/components/navbar";
 import Footer from "@/lib/components/footer";
 import { siteInfo } from "@/lib/data";
+import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
   title: `${siteInfo.name} — ${siteInfo.tagline}`,
@@ -24,6 +25,7 @@ export default function RootLayout({
         <Navbar />
         <main>{children}</main>
         <Footer />
+        <Analytics />
       </body>
     </html>
   );
