@@ -55,14 +55,14 @@ function MenuContent() {
     <>
       <div className="relative overflow-hidden bg-bakery-ink pb-7 pt-28 sm:pb-16 sm:pt-36">
         <Image
-          src="/images/croissants.webp"
+          src="/images/mini-dream-cake-platter.jpg"
           alt=""
           fill
           sizes="100vw"
-          className="object-cover opacity-40"
+          className="object-cover opacity-80"
           priority
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-bakery-ink via-bakery-ink/80 to-bakery-ink/40" />
+        <div className="absolute inset-0 bg-gradient-to-r from-bakery-ink/90 via-bakery-ink/55 to-bakery-ink/20" />
         <div className="relative mx-auto max-w-7xl px-5 md:px-8">
           <p className="section-kicker mb-3 text-bakery-goldLight">
             Moretti Bakery menu

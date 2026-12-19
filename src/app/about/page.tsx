@@ -30,10 +30,10 @@ export default function AboutPage() {
           alt=""
           fill
           sizes="100vw"
-          className="object-cover opacity-50"
+          className="object-cover opacity-80"
           priority
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-bakery-ink via-bakery-ink/90 to-bakery-ink/50" />
+        <div className="absolute inset-0 bg-gradient-to-r from-bakery-ink/90 via-bakery-ink/55 to-bakery-ink/20" />
         <div className="relative mx-auto max-w-7xl px-5 md:px-8">
           <p className="section-kicker mb-4 text-bakery-goldLight">
             Staten Island, New York
