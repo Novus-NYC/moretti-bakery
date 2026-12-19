@@ -6,7 +6,7 @@ import Link from "next/link";
 
 export default function AboutStrip() {
   return (
-    <section className="bg-bakery-berry py-20 md:py-28">
+    <section className="overflow-hidden bg-bakery-berry py-20 md:py-28">
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 md:grid-cols-2 md:px-8">
 
         <motion.div

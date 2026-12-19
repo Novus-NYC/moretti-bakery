@@ -11,10 +11,10 @@ export default function ContactPage() {
         <ScrollReveal className="mb-10 grid gap-5 border-b border-bakery-line pb-8 md:grid-cols-[0.9fr_1.1fr] md:items-end">
           <div>
             <p className="section-kicker mb-3 text-bakery-rose">
-              Visit the bakery
+              Forest Avenue
             </p>
             <h1 className="font-heading text-4xl font-black leading-tight text-bakery-ink sm:text-5xl md:text-6xl">
-              Bakery Details
+              Visit Moretti
             </h1>
           </div>
           <p className="max-w-2xl font-body text-base italic leading-8 text-bakery-inkSoft md:justify-self-end">
@@ -27,7 +27,7 @@ export default function ContactPage() {
           <ScrollReveal>
             <div className="space-y-5">
               <InfoRow icon={<MapPin size={18} className="text-bakery-rose" />} label="Location">
-                {siteInfo.location}
+                <a className="underline underline-offset-4" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(siteInfo.location)}`}>{siteInfo.location}</a>
               </InfoRow>
               <InfoRow icon={<Phone size={18} className="text-bakery-rose" />} label="Phone">
                 <a href={`tel:${siteInfo.phone}`} className="transition hover:text-bakery-rose">
@@ -37,7 +37,7 @@ export default function ContactPage() {
               <InfoRow icon={<Clock size={18} className="text-bakery-rose" />} label="Hours">
                 <div className="space-y-1">
                   {siteInfo.hours.map((h) => (
-                    <p key={h.days} className="text-sm text-bakery-inkSoft">
+                    <p key={h.days} className="text-base text-bakery-inkSoft">
                       <span className="font-semibold">{h.days}:</span> {h.time}
                     </p>
                   ))}
@@ -52,7 +52,7 @@ export default function ContactPage() {
                       target="_blank"
                       rel="noreferrer"
                       aria-label={`${siteInfo.name} on ${social.platform}`}
-                      className="inline-flex items-center gap-2 rounded-lg border border-bakery-line bg-bakery-surface px-3 py-2 font-sub text-xs font-extrabold uppercase tracking-wide text-bakery-inkSoft transition hover:border-bakery-rose hover:text-bakery-rose"
+                      className="inline-flex items-center gap-2 rounded-full border border-bakery-line bg-bakery-surface px-3 py-2 font-sub text-xs font-extrabold uppercase tracking-wide text-bakery-inkSoft transition hover:border-bakery-rose hover:text-bakery-rose"
                     >
                       <SocialIcon platform={social.platform} className="h-4 w-4" />
                       {social.handle}
@@ -98,15 +98,15 @@ function InfoRow({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex items-start gap-4 rounded-lg border border-bakery-line bg-white p-4 shadow-card">
-      <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-lg border border-bakery-line bg-bakery-cream">
+    <div className="flex items-start gap-4 border-b border-bakery-line pb-5">
+      <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-bakery-cream">
         {icon}
       </div>
       <div>
-        <p className="mb-0.5 font-sub text-[0.65rem] font-bold uppercase tracking-widest text-bakery-subtle">
+        <p className="mb-0.5 font-sub text-xs font-bold uppercase tracking-widest text-bakery-subtle">
           {label}
         </p>
-        <div className="text-sm text-bakery-inkSoft">{children}</div>
+        <div className="text-base text-bakery-inkSoft">{children}</div>
       </div>
     </div>
   );

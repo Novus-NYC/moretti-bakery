@@ -30,13 +30,13 @@ export default function AboutPage() {
           alt=""
           fill
           sizes="100vw"
-          className="object-cover opacity-28"
+          className="object-cover opacity-50"
           priority
         />
         <div className="absolute inset-0 bg-gradient-to-r from-bakery-ink via-bakery-ink/90 to-bakery-ink/50" />
         <div className="relative mx-auto max-w-7xl px-5 md:px-8">
           <p className="section-kicker mb-4 text-bakery-goldLight">
-            Est. Staten Island
+            Staten Island, New York
           </p>
           <h1 className="max-w-3xl font-heading text-5xl font-black leading-tight text-white sm:text-6xl md:text-7xl">
             Honoring a Mother&apos;s
@@ -118,11 +118,11 @@ export default function AboutPage() {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {pillars.map((p, i) => (
               <ScrollReveal key={p.title} delay={i * 0.08}>
-                <div className="h-full rounded-lg border border-bakery-line bg-bakery-surface p-6 shadow-card">
-                  <h3 className="mb-2 font-heading text-lg font-bold text-bakery-ink">
+                <div className="h-full border-t border-bakery-berry/40 py-6 pr-4">
+                  <h3 className="mb-4 font-heading text-2xl font-bold text-bakery-ink">
                     {p.title}
                   </h3>
-                  <p className="text-sm leading-7 text-bakery-muted">{p.body}</p>
+                  <p className="text-base leading-7 text-bakery-muted">{p.body}</p>
                 </div>
               </ScrollReveal>
             ))}
