@@ -11,8 +11,8 @@ const socialImages = [
 
 export default function SocialSection() {
   return (
-    <section className="bg-bakery-cream py-16 md:py-24">
-      <div className="mx-auto grid max-w-7xl gap-10 px-5 md:grid-cols-[0.95fr_1.05fr] md:px-8">
+    <section className="bg-bakery-pistachio/60 py-16 md:py-24">
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-2 md:px-8">
         <div className="flex flex-col justify-center">
           <p className="section-kicker text-bakery-rose">Follow along</p>
           <h2 className="mt-3 font-heading text-4xl font-black uppercase leading-tight text-bakery-ink sm:text-5xl">
@@ -23,14 +23,14 @@ export default function SocialSection() {
             Dream Cake flavors usually hit social first.
           </p>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row flex-wrap">
             {siteInfo.social.map((social) => (
               <a
                 key={social.platform}
                 href={social.url}
                 target="_blank"
                 rel="noreferrer"
-                className="group inline-flex items-center justify-between gap-4 rounded-lg border border-bakery-ink bg-bakery-ink px-5 py-4 font-sub text-lg font-extrabold uppercase text-white shadow-card transition hover:bg-bakery-berry"
+                className="group btn-line text-bakery-berry"
                 aria-label={`${siteInfo.name} on ${social.platform}`}
               >
                 <span className="inline-flex items-center gap-3">
@@ -46,7 +46,7 @@ export default function SocialSection() {
           </div>
         </div>
 
-        <div className="grid min-h-[420px] grid-cols-3 gap-3">
+        <div className="grid min-h-[260px] sm:min-h-[420px] grid-cols-3 gap-3">
           {socialImages.map((src, index) => (
             <div
               key={src}

@@ -6,7 +6,7 @@ import Link from "next/link";
 
 export default function AboutStrip() {
   return (
-    <section className="bg-bakery-ink py-20 md:py-28">
+    <section className="bg-bakery-berry py-20 md:py-28">
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 md:grid-cols-2 md:px-8">
 
         <motion.div
@@ -34,11 +34,11 @@ export default function AboutStrip() {
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.7 }}
         >
-          <p className="section-kicker mb-4 text-bakery-gold">
+          <p className="section-kicker mb-4 text-bakery-goldLight">
             Family bakery
           </p>
           <h2 className="font-heading text-4xl font-black leading-tight text-white md:text-5xl lg:text-6xl">
-            Recipes with roots. Sweets with a reason.
+            Recipes with roots.<br/><em>Sweets with a reason.</em>
           </h2>
           <p className="mt-6 text-lg leading-8 text-white/70">
             Every bite tells a story of love, family, and tradition. Explore

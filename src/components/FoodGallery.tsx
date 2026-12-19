@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Pause, Play, X } from "lucide-react";
 
 const galleryItems = [
   { src: "/images/cannoli-cake.jpg", alt: "Cannoli cake" },
@@ -21,6 +21,7 @@ const galleryItems = [
 
 export default function FoodGallery() {
   const trackRef = useRef<HTMLDivElement>(null);
+  const [paused, setPaused] = useState(false);
   const pausedRef = useRef(false);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
@@ -30,17 +31,23 @@ export default function FoodGallery() {
     if (!track) return;
 
     let frame = 0;
+    if (paused || activeIndex !== null) return;
     let previous = 0;
+    let distance = 0;
     const tick = (time: number) => {
-      if (previous && !pausedRef.current && activeIndex === null && !motion.matches) {
-        track.scrollLeft += Math.min(time - previous, 50) * 0.035;
+      if (previous && !pausedRef.current && !motion.matches) {
+        distance += Math.min(time - previous, 50) * 0.035;
+        if (distance >= 1) {
+          track.scrollLeft += Math.floor(distance);
+          distance %= 1;
+        }
       }
       previous = time;
       frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [activeIndex]);
+  }, [activeIndex, paused]);
 
   const wrap = () => {
     const track = trackRef.current;
@@ -78,15 +85,19 @@ export default function FoodGallery() {
         <button
           type="button"
           onClick={() => move("prev")}
-          className="inline-flex h-12 w-12 items-center justify-center rounded-lg border border-bakery-gold bg-bakery-inkSoft text-bakery-goldLight transition hover:bg-bakery-gold/15"
+          className="inline-flex h-12 w-12 items-center justify-center glass circle"
           aria-label="Previous gallery images"
         >
           <ArrowLeft size={19} />
         </button>
+        <button type="button" aria-label={paused ? "Play gallery" : "Pause gallery"}
+          className="glass circle motion-reduce:hidden" onClick={() => setPaused(!paused)}>
+          {paused ? <Play size={17}/> : <Pause size={17}/>}
+        </button>
         <button
           type="button"
           onClick={() => move("next")}
-          className="inline-flex h-12 w-12 items-center justify-center rounded-lg border border-bakery-gold bg-bakery-inkSoft text-bakery-goldLight transition hover:bg-bakery-gold/15"
+          className="inline-flex h-12 w-12 items-center justify-center glass circle"
           aria-label="Next gallery images"
         >
           <ArrowRight size={19} />
@@ -101,6 +112,7 @@ export default function FoodGallery() {
         onFocus={() => { pausedRef.current = true; }}
         onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) pausedRef.current = false; }}
         onTouchStart={() => { pausedRef.current = true; }}
+        onTouchCancel={() => { pausedRef.current = false; }}
         onTouchEnd={() => { pausedRef.current = false; }}
         className="mt-8 flex gap-5 overflow-x-auto px-5 pb-4 [scrollbar-width:none] md:px-8 [&::-webkit-scrollbar]:hidden"
       >
@@ -109,7 +121,7 @@ export default function FoodGallery() {
             key={`${item.src}-${index}`}
             type="button"
             onClick={() => setActiveIndex(index % galleryItems.length)}
-            className="group relative h-[280px] w-[280px] flex-shrink-0 overflow-visible rounded-lg border-2 border-bakery-gold bg-bakery-inkSoft p-2 shadow-soft transition hover:-translate-y-1 sm:h-[360px] sm:w-[360px] lg:h-[420px] lg:w-[420px]"
+            className="group relative h-[280px] w-[280px] flex-shrink-0 overflow-visible rounded-lg border border-bakery-gold/60 p-1 shadow-soft transition hover:-translate-y-1 sm:h-[360px] sm:w-[360px] lg:h-[420px] lg:w-[420px]"
             aria-label={`Open ${item.alt} image`}
           >
             <span className="pointer-events-none absolute inset-4 z-10 border border-bakery-goldLight/60" />
@@ -129,6 +141,7 @@ export default function FoodGallery() {
       {lightboxItem && (
         <div
           className="fixed inset-0 z-[80] flex items-center justify-center bg-black/90 p-5"
+          onKeyDown={e => { if (e.key === "Escape") setActiveIndex(null); }}
           role="dialog"
           aria-modal="true"
           aria-label="Food image viewer"
@@ -137,6 +150,7 @@ export default function FoodGallery() {
             type="button"
             onClick={() => setActiveIndex(null)}
             className="absolute right-5 top-5 inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/20 bg-white/10 text-white"
+            autoFocus
             aria-label="Close image viewer"
           >
             <X size={19} />
