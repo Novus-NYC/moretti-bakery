@@ -3,8 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowLeft, ArrowRight, Clock, MapPin, Phone, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, MapPin, Phone } from "lucide-react";
 import { siteInfo } from "@/lib/data";
+import BakeryHours from "./BakeryHours";
 import Flour from "./Flour";
 
 const slides = [
@@ -14,9 +15,8 @@ const slides = [
 
 export default function Hero() {
   const [slide, setSlide] = useState(0);
-  const [hours, setHours] = useState(false);
   return (
-    <section className="hero" onKeyDown={e => { if (e.key === "Escape") setHours(false); }}>
+    <section className="hero">
       {slides.map(([file, alt], i) => (
         <Image key={file} src={"/images/" + file} alt={alt} fill sizes="100vw"
           priority={i === 0} aria-hidden={slide !== i}
@@ -35,27 +35,17 @@ export default function Hero() {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link className="primary" href="/menu">Explore menu <ArrowRight size={18}/></Link>
-            <button className="glass" aria-expanded={hours} onClick={() => setHours(!hours)}>
-              <Clock size={17}/> Hours
-            </button>
+            <a href={`tel:${siteInfo.phone}`} className="glass"><Phone size={16}/> Call us</a>
           </div>
         </div>
-        {hours && (
-          <div className="schedule">
-            <button className="absolute right-4 top-4 p-2" aria-label="Close hours" onClick={() => setHours(false)}><X size={20}/></button>
-            <h2 className="font-heading text-3xl mb-5">Bakery hours</h2>
-            {siteInfo.hours.map(h => (
-              <p className="border-t border-white/20 py-3 text-sm" key={h.days}><strong>{h.days}</strong><br/>{h.time}</p>
-            ))}
-            <a href={`tel:${siteInfo.phone}`} className="inline-flex gap-2 items-center text-bakery-goldLight"><Phone size={15}/>{siteInfo.phone}</a>
-          </div>
-        )}
+
       </div>
-      <div className="wrap relative flex items-center justify-between gap-4 border-t border-white/25 py-6">
-        <Link className="flex items-center gap-2 text-sm hover:underline" href="/contact">
+      <div className="wrap relative grid grid-cols-[1fr_auto] items-center gap-4 border-t border-white/25 py-5">
+        <BakeryHours compact />
+        <Link className="col-start-1 flex items-center gap-2 text-sm hover:underline" href="/contact">
           <MapPin className="shrink-0" size={17}/>{siteInfo.location}
         </Link>
-        <div className="flex items-center gap-2">
+        <div className="col-start-2 row-start-2 flex items-center gap-2 lg:row-span-2 lg:row-start-1">
           <span aria-live="polite" className="mr-4 hidden text-sm sm:block">{slides[slide][1]}</span>
           {[ArrowLeft, ArrowRight].map((Icon,i) => (
             <button key={i} className="glass circle" aria-label={i ? "Next photo" : "Previous photo"}

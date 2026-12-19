@@ -78,19 +78,21 @@ body::after {
 }
 .scene { object-fit: cover; object-position: 50% 64%; opacity: 0; transform: scale(1.06); transition: opacity .8s, transform 2s }
 .scene.showing { opacity: 1; transform: none }
-.shade { position: absolute; inset: 0; background: linear-gradient(90deg,#140f0eef, #180e0b99 36%,transparent 76%),linear-gradient(#130e0e66,transparent 44%,#140f0ee0) }
+.shade { position: absolute; inset: 0; background: linear-gradient(90deg,#140f0eef, #180e0b99 36%,transparent 76%),linear-gradient(#130e0e66,transparent 44%,#140f0e 98%) }
 .intro { padding-block: 3rem; animation: unfold 1s cubic-bezier(.2,.7,.3,1) }
 @keyframes unfold { from { clip-path: inset(0 0 100%); transform: translateY(22px) } to { clip-path: inset(-10%); transform: none } }
 .intro h1 { font: 430 8.6rem/.89 var(--font-heading); margin: 1.6rem 0 2rem }
 .intro em { color: var(--butter); font-weight: 360 }
 .circle { width: 46px; padding: 0 }
-.schedule { position: absolute; bottom: 2rem; left: 0; z-index: 2; width: min(100%,390px); background: #251817f5; backdrop-filter: blur(22px); border: 1px solid #ffffff44; padding: 1.6rem; border-radius: 8px }
+.hero dl { grid-column: 1 / -1; text-shadow: 0 1px 4px #000 }
+@media(min-width:1024px) { .hero dl { grid-column: 1 } }
 @media(max-height:800px), (max-width:1080px) { .intro h1 { font-size: 6.6rem } }
 @media(max-width:700px) {
-  .intro h1 { font-size: 4.7rem }
+  .intro { padding-block: 1.6rem }
+  .intro h1 { font-size: 4.7rem; margin-block: 1rem }
   .intro p { font-size: 1rem; max-width: 21rem }
   .intro button,.intro a { padding-inline: 1rem }
-  .shade { background: linear-gradient(110deg,#110a09db,#140e0d40),linear-gradient(transparent,#150b0b88) }
+  .shade { background: linear-gradient(110deg,#110a09db,#140e0d40),linear-gradient(transparent,#150b0bef) }
   .scene { object-position: 45% center }
   .hero .wrap:last-child a { max-width: 13rem; font-size: .8rem }
 }
