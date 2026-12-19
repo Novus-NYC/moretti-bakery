@@ -6,7 +6,7 @@ import SocialIcon from "@/components/SocialIcon";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-bakery-ink text-white/70">
+    <footer className="border-t border-white/10 bg-bakery-berry text-white/70">
       <div className="mx-auto max-w-7xl px-5 py-12 md:px-8">
         <div className="flex flex-col justify-between gap-10 lg:flex-row lg:items-end">
           <div className="max-w-xl">
@@ -20,9 +20,9 @@ export default function Footer() {
                 alt=""
                 width={52}
                 height={52}
-                className="h-12 w-12 flex-shrink-0 opacity-80"
+                className="h-12 w-12 flex-shrink-0 brightness-0 invert"
               />
-              <span className="font-heading text-2xl font-black uppercase text-white">
+              <span className="script text-white">
                 {siteInfo.name}
               </span>
             </Link>
@@ -30,7 +30,7 @@ export default function Footer() {
               Family recipes, Dream Cakes, cookies, cupcakes, and neighborhood
               sweetness from Forest Ave.
             </p>
-            <div className="mt-6 grid gap-3 font-sub text-base font-semibold uppercase text-white/80 sm:grid-cols-2">
+            <div className="mt-6 grid gap-3 font-sub text-base font-semibold uppercase text-white/80 ">
               <a
                 href={`tel:${siteInfo.phone}`}
                 className="inline-flex items-center gap-2 transition hover:text-bakery-goldLight"
@@ -54,7 +54,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={`${siteInfo.name} on ${social.platform}`}
-                  className="inline-flex items-center gap-3 rounded-lg border border-bakery-gold/40 bg-white/5 px-4 py-3 font-sub text-lg font-extrabold uppercase text-white transition hover:border-bakery-goldLight hover:bg-bakery-gold/15"
+                  className="glass"
                 >
                   <SocialIcon platform={social.platform} className="h-5 w-5" />
                   {social.platform}
@@ -68,7 +68,7 @@ export default function Footer() {
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="font-sub text-base font-bold uppercase text-white/55 transition hover:text-bakery-goldLight"
+                      className="font-sub text-base font-bold uppercase text-white/85 transition hover:text-bakery-goldLight"
                     >
                       {link.label}
                     </Link>
@@ -79,9 +79,9 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-3 border-t border-white/10 pt-6 font-sub text-sm font-semibold uppercase text-white/35 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-3 border-t border-white/10 pt-6 font-sub text-sm font-semibold text-white/75 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} {siteInfo.name}. All rights reserved.</p>
-          <a href="https://novusnyc.org" className="text-white/55 transition hover:text-bakery-goldLight">Made by Novus</a>
+          <a href="https://novusnyc.org" className="text-white/85 transition hover:text-bakery-goldLight">Made by Novus</a>
         </div>
       </div>
     </footer>
