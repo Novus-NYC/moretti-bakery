@@ -5,10 +5,10 @@ import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import {
+  siteInfo,
   products,
   categoryMeta,
   type Product,
-  type ProductCategory,
 } from "@/lib/data";
 import ProductCard from "@/components/ProductCard";
 import MenuFilterTabs from "@/components/MenuFilterTabs";
@@ -25,11 +25,8 @@ export default function MenuPage() {
 
 function MenuContent() {
   const searchParams = useSearchParams();
-  const initialCat = (searchParams.get("category") as ProductCategory) ?? "all";
-
-  const [activeCategory, setActiveCategory] = useState<ProductCategory | "all">(
-    initialCat
-  );
+  const activeCategory = categoryMeta.find(c => c.id === searchParams.get("category"))?.id ?? "all";
+  const [query, setQuery] = useState("");
   const [sort, setSort] = useState<SortKey>("default");
 
   const filtered = useMemo(() => {
@@ -38,12 +35,16 @@ function MenuContent() {
         ? [...products]
         : products.filter((p) => p.category.includes(activeCategory));
 
+    if (query.trim()) {
+      const normalize = (value: string) => value.toLowerCase().replace(/['’]/g, "");
+      list = list.filter(p => normalize(p.name).includes(normalize(query.trim())));
+    }
     if (sort === "price-asc") list.sort((a, b) => a.price - b.price);
     else if (sort === "price-desc") list.sort((a, b) => b.price - a.price);
     else if (sort === "name") list.sort((a, b) => a.name.localeCompare(b.name));
 
     return list;
-  }, [activeCategory, sort]);
+  }, [activeCategory, sort, query]);
 
   const activeMeta =
     activeCategory === "all"
@@ -52,9 +53,9 @@ function MenuContent() {
 
   return (
     <>
-      <div className="relative overflow-hidden bg-bakery-ink pb-16 pt-36">
+      <div className="relative overflow-hidden bg-bakery-ink pb-7 pt-28 sm:pb-16 sm:pt-36">
         <Image
-          src="/images/cannoli-cake.jpg"
+          src="/images/croissants.webp"
           alt=""
           fill
           sizes="100vw"
@@ -66,10 +67,10 @@ function MenuContent() {
           <p className="section-kicker mb-3 text-bakery-goldLight">
             Moretti Bakery menu
           </p>
-          <h1 className="max-w-3xl font-heading text-5xl font-black leading-tight text-white sm:text-6xl md:text-7xl">
+          <h1 className="max-w-3xl font-heading text-4xl font-black leading-tight text-white sm:text-6xl md:text-7xl">
             Pick up something sweet
           </h1>
-          <p className="mt-4 max-w-xl text-lg text-white/70">
+          <p className="mt-3 max-w-xl text-base sm:text-lg text-white/70">
             {activeMeta
               ? activeMeta.description
               : "Freshly baked, made with love — something for every sweet craving."}
@@ -77,13 +78,17 @@ function MenuContent() {
         </div>
       </div>
 
-      <div className="sticky top-[74px] z-40 border-b border-bakery-line bg-bakery-surface/95 backdrop-blur-md">
+      <div className="md:sticky top-[74px] z-40 border-b border-bakery-line bg-bakery-surface/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-5 py-3 md:px-8">
-          <MenuFilterTabs active={activeCategory} onChange={setActiveCategory} />
+          <MenuFilterTabs active={activeCategory} onChange={cat => {
+            window.history.pushState(null, "", cat === "all" ? "/menu" : "/menu?category=" + cat);
+            setQuery("");
+          }} />
 
           <div className="flex items-center gap-2 font-sub text-xs font-semibold text-bakery-muted">
             <span className="hidden sm:inline">Sort:</span>
             <select
+              aria-label="Sort menu"
               value={sort}
               onChange={(e) => setSort(e.target.value as SortKey)}
               className="rounded-lg border border-bakery-line bg-white px-3 py-2 font-sub text-xs font-semibold text-bakery-ink outline-none transition focus:border-bakery-rose"
@@ -98,22 +103,28 @@ function MenuContent() {
       </div>
 
       {/* Product grid */}
-      <div className="bg-bakery-bg py-12 md:py-16">
+      <div className="bg-bakery-bg py-4 md:py-10">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
 
-          <p className="mb-6 font-sub text-sm font-semibold text-bakery-muted">
+          <input type="search" aria-label="Search menu" placeholder="Search the menu" value={query}
+            onChange={event => setQuery(event.target.value)}
+            className="mb-5 w-full max-w-md border-b border-bakery-muted bg-transparent py-3"/>
+          <p aria-live="polite" className="mb-6 font-sub text-sm font-semibold text-bakery-muted">
             {filtered.length} item{filtered.length !== 1 ? "s" : ""}
             {activeCategory !== "all" && activeMeta
               ? ` in ${activeMeta.label}`
               : ""}
           </p>
 
+          {!filtered.length && (activeCategory === "seasonal"
+            ? <a className="btn-line" href={`tel:${siteInfo.phone}`}>Call for seasonal specials · {siteInfo.phone}</a>
+            : <button className="btn-line" onClick={() => setQuery("")}>Clear search</button>)}
           <motion.div
             key={`${activeCategory}-${sort}`}
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
-            className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4"
+            className="grid gap-x-12 lg:grid-cols-2"
           >
             {filtered.map((product) => (
               <ProductCard key={product.id} product={product} />

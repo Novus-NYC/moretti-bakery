@@ -24,14 +24,14 @@ export default function ProductCard({ product }: Props) {
     primaryCategory;
 
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-bakery-line bg-bakery-surface shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-soft">
+    <article className="group relative flex items-center gap-4 border-b border-bakery-line py-5">
 
-      {product.image && <div className="bakery-tile-frame relative aspect-[4/3] w-full overflow-hidden bg-bakery-cream">
+      {product.image && <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full bg-bakery-cream sm:h-20 sm:w-20">
         <Image
           src={product.image}
           alt={product.name}
           fill
-          sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+          sizes="80px"
           className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
 
@@ -44,8 +44,8 @@ export default function ProductCard({ product }: Props) {
         )}
       </div>}
 
-      <div className="flex flex-1 flex-col p-4 pb-5">
-        <p className="mb-1 font-sub text-[0.65rem] font-bold uppercase tracking-widest text-bakery-subtle">
+      <div className="flex-1">
+        <p className="mb-1 font-sub text-xs font-bold uppercase tracking-widest text-bakery-subtle">
           {categoryLabel}
         </p>
         <h3 className="font-heading text-base font-black leading-snug text-bakery-ink sm:text-lg">
@@ -56,11 +56,10 @@ export default function ProductCard({ product }: Props) {
             {product.description}
           </p>
         )}
-        <p className="mt-auto pt-4 font-sub text-base font-extrabold text-bakery-berry">
+      </div>
+        <p className="ml-auto font-sub text-base font-extrabold text-bakery-berry">
           ${product.price.toFixed(2)}
         </p>
-      </div>
-
     </article>
   );
 }
