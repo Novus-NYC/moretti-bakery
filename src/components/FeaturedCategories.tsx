@@ -1,11 +1,13 @@
+import Flour from "./Flour";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { categoryMeta, getProductsByCategory } from "@/lib/data";
 
 export default function FeaturedCategories() {
   return (
-    <section className="wrap py-10 md:py-14">
-      <div className="grid items-center gap-6 lg:grid-cols-2 lg:gap-10">
+    <section className="relative py-10 md:py-14">
+      <Flour layers />
+      <div className="wrap relative grid items-center gap-6 lg:grid-cols-2 lg:gap-10">
         <div>
           <p className="section-kicker mb-4 text-bakery-rose">Baked daily</p>
           <h2 className="font-heading text-5xl md:text-6xl">Cakes, cookies, pastries, and <em className="text-bakery-berry">celebration sweets</em></h2>

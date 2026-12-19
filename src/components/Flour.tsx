@@ -2,8 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-// A transparent WebGL point layer leaves the photograph intact without GPU support.
-export default function Flour() {
+export default function Flour({ layers = false }: { layers?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const canvas = ref.current;
@@ -22,7 +21,17 @@ export default function Flour() {
       gl.attachShader(program, shader);
       gl.deleteShader(shader);
     }
-    attach(gl.VERTEX_SHADER, `
+    attach(gl.VERTEX_SHADER, layers ? `
+      uniform float time;
+      out float fade;
+      void main(){
+        float x = float(gl_VertexID)/256.;
+        float line = float(gl_InstanceID)/27.;
+        float t = time*.25;
+        float y = -.92 + .95*line + .28*sin(x*7.+t+line*2.) + .19*cos(x*12.-t);
+        fade = (.04+.17*pow(1.-x,3.)) * (1.-line*.6);
+        gl_Position = vec4(x*2.-1.,y,0.,1.);
+      }` : `
       uniform float time;
       out float fade;
       float rand(float id) { return fract(sin(id * 91.31) * 1645.3); }
@@ -34,7 +43,11 @@ export default function Flour() {
         gl_Position = vec4(x*1.55-.55,1.-2.*y,0.,1.);
         gl_PointSize = 1. + 2.*rand(i+8.);
       }`);
-    attach(gl.FRAGMENT_SHADER, `
+    attach(gl.FRAGMENT_SHADER, layers ? `
+      precision mediump float;
+      in float fade;
+      out vec4 color;
+      void main(){ color = vec4(vec3(.67,.36,.12)*fade,fade); }` : `
       precision mediump float;
       in float fade;
       out vec4 color;
@@ -55,7 +68,8 @@ export default function Flour() {
       if (!gl) return;
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.uniform1f(time, ms / 1000);
-      gl.drawArrays(gl.POINTS, 0, 240);
+      if (layers) gl.drawArraysInstanced(gl.LINE_STRIP, 0, 257, 28);
+      else gl.drawArrays(gl.POINTS, 0, 240);
       frame = requestAnimationFrame(draw);
     }
     function update() {
@@ -74,6 +88,6 @@ export default function Flour() {
       cancelAnimationFrame(frame);
       gl.deleteProgram(program);
     };
-  }, []);
-  return <canvas aria-hidden ref={ref} width={1440} height={900} className="pointer-events-none absolute inset-0 h-full w-full motion-reduce:hidden" />;
+  }, [layers]);
+  return <canvas aria-hidden ref={ref} width={1440} height={layers ? 480 : 900} className="pointer-events-none absolute inset-0 h-full w-full motion-reduce:hidden" />;
 }
