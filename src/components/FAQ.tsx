@@ -20,7 +20,7 @@ export default function FAQ() {
           </h2>
         </div>
 
-        <div className="mx-auto mt-10 max-w-2xl divide-y divide-bakery-line rounded-lg border border-bakery-line bg-white shadow-card">
+        <div className="mx-auto mt-10 max-w-2xl divide-y divide-bakery-line border-y border-bakery-line">
           {faqs.map((faq, i) => {
             const isOpen = openIndex === i;
             return (
@@ -31,10 +31,10 @@ export default function FAQ() {
                   className="flex w-full items-center justify-between gap-4 text-left"
                   aria-expanded={isOpen}
                 >
-                  <span className="font-sub text-sm font-semibold text-bakery-ink sm:text-base">
+                  <span className="font-heading text-lg text-bakery-ink sm:text-xl">
                     {faq.q}
                   </span>
-                  <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg border border-bakery-line bg-bakery-cream text-bakery-rose transition-colors">
+                  <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-bakery-line bg-bakery-cream text-bakery-rose transition-colors">
                     {isOpen ? <Minus size={14} /> : <Plus size={14} />}
                   </span>
                 </button>
