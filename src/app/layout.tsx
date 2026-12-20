@@ -8,6 +8,7 @@ import Motion from "@/components/Motion";
 import Navbar from "@/lib/components/navbar";
 import Footer from "@/lib/components/footer";
 import { siteInfo } from "@/lib/data";
+import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
   title: `${siteInfo.name} — ${siteInfo.tagline}`,
@@ -29,6 +30,7 @@ export default function RootLayout({
         <Navbar />
         <Motion><main>{children}</main></Motion>
         <Footer />
+        <Analytics />
       </body>
     </html>
   );
